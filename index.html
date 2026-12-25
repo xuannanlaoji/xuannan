@@ -1,0 +1,389 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>宣南老纪 · 《企幕》矩阵书</title>
+<style>
+  :root{
+    --paper:#f5efe3;
+    --paper-2:#efe6d5;
+    --ink:#2b2620;
+    --ink-2:#5a5148;
+    --line:#c9bfa8;
+    --accent:#7a3b2e;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Noto Serif SC","Songti SC","SimSun",serif;
+    line-height:1.9;
+    padding-bottom:60px;
+  }
+  /* ===== 顶栏 ===== */
+  header{
+    border-bottom:1px solid var(--line);
+    background:var(--paper);
+    position:sticky;top:0;z-index:10;
+  }
+  .nav{
+    max-width:760px;margin:0 auto;padding:14px 20px;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+  }
+  .brand{font-size:20px;letter-spacing:2px;}
+  .brand small{font-size:12px;color:var(--ink-2);letter-spacing:1px;margin-left:8px;}
+  nav.menu{display:flex;gap:18px;}
+  nav.menu a{color:var(--ink-2);text-decoration:none;font-size:15px;}
+  nav.menu a:hover,nav.menu a.active{color:var(--accent);}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px;}
+
+  /* ===== 首页 ===== */
+  .hero{text-align:center;padding:50px 0 30px;}
+  .hero img{max-width:280px;width:70%;height:auto;margin-bottom:28px;border:1px solid var(--line);}
+  .hero h1{font-size:32px;letter-spacing:6px;margin-bottom:12px;font-weight:normal;}
+  .hero .sub{font-size:18px;color:var(--ink-2);margin-bottom:26px;letter-spacing:2px;}
+  .hero .note{max-width:560px;margin:0 auto;text-align:left;color:var(--ink-2);font-size:16px;}
+  .hero .note p{margin-bottom:12px;}
+  .entry{margin-top:30px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+  .btn{
+    display:inline-block;border:1px solid var(--ink);background:transparent;color:var(--ink);
+    padding:9px 22px;font-size:15px;text-decoration:none;cursor:pointer;font-family:inherit;
+  }
+  .btn:hover{background:var(--ink);color:var(--paper);}
+  .btn.primary{background:var(--ink);color:var(--paper);}
+  .btn.primary:hover{background:var(--accent);border-color:var(--accent);}
+
+  /* ===== 目录 ===== */
+  section.view{padding-top:30px;}
+  h2.section-title{font-size:24px;font-weight:normal;letter-spacing:3px;margin-bottom:8px;}
+  .section-lead{color:var(--ink-2);font-size:15px;margin-bottom:24px;}
+  .cat{margin-bottom:30px;}
+  .cat h3{font-size:18px;font-weight:normal;border-left:3px solid var(--accent);padding-left:10px;margin-bottom:12px;}
+  ul.list{list-style:none;}
+  ul.list li{
+    padding:12px 4px;border-bottom:1px dashed var(--line);
+    display:flex;justify-content:space-between;gap:12px;align-items:baseline;
+  }
+  ul.list li a{color:var(--ink);text-decoration:none;font-size:16px;}
+  ul.list li a:hover{color:var(--accent);}
+  ul.list li .meta{color:var(--ink-2);font-size:13px;white-space:nowrap;}
+  ul.list li.todo a{color:var(--ink-2);}
+  .tag{font-size:12px;color:var(--accent);border:1px solid var(--line);padding:1px 8px;margin-left:6px;}
+
+  /* ===== 阅读页 ===== */
+  .read-head{padding:26px 0 18px;border-bottom:1px solid var(--line);margin-bottom:24px;}
+  .read-head .crumb{font-size:13px;color:var(--ink-2);margin-bottom:10px;}
+  .read-head h1{font-size:26px;font-weight:normal;letter-spacing:1px;}
+  .read-head .sub{color:var(--ink-2);font-size:15px;margin-top:6px;}
+  .toolbar{
+    display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+    margin:18px 0;padding:12px 14px;background:var(--paper-2);border:1px solid var(--line);
+  }
+  .toolbar .btn{padding:6px 14px;font-size:14px;}
+  .toolbar select{font-family:inherit;padding:5px 8px;border:1px solid var(--line);background:var(--paper);}
+  .toolbar .tip{font-size:13px;color:var(--ink-2);margin-left:auto;}
+  article.prose p{font-size:17px;margin-bottom:18px;text-indent:2em;}
+  article.prose p.sent-active{background:#f3e6cf;}
+  .foot-nav{margin-top:40px;display:flex;justify-content:space-between;}
+  .placeholder{color:var(--ink-2);padding:30px 0;text-align:center;}
+  audio{width:100%;margin-top:10px;}
+
+  /* ===== 人物画廊 ===== */
+  .people-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px;}
+  .person{border:1px solid var(--line);padding:12px;text-align:center;background:#fff;}
+  .person img{width:100%;height:auto;margin-bottom:10px;}
+  .person .name{font-size:16px;}
+  .person .desc{font-size:13px;color:var(--ink-2);margin-top:4px;}
+  .person .ph{height:180px;display:flex;align-items:center;justify-content:center;color:var(--line);border:1px dashed var(--line);margin-bottom:10px;font-size:13px;}
+
+  /* ===== 后记 ===== */
+  .about p{margin-bottom:16px;font-size:16px;}
+  .about .seal{margin-top:30px;color:var(--accent);letter-spacing:2px;text-align:right;}
+  footer{max-width:760px;margin:50px auto 0;padding:18px 20px;border-top:1px solid var(--line);color:var(--ink-2);font-size:13px;text-align:center;}
+  @media (max-width:560px){
+    .brand small{display:none;}
+    nav.menu{gap:12px;}
+    .hero h1{font-size:26px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand">宣南老纪<small>《企幕》矩阵书</small></div>
+    <nav class="menu" id="menu">
+      <a href="#home">首页</a>
+      <a href="#book">文集</a>
+      <a href="#people">人物</a>
+      <a href="#about">后记</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap" id="app"></div>
+
+<footer>
+  本站为个人原创文字自留地，非经营性 · 定稿一节，上传一节
+</footer>
+
+<script>
+/* ============================================================
+   文章数据：以后新增文章，照下面格式往 ARTICLES 里加即可。
+   id: 唯一编号；cat: people/paper/notes/main
+   title / sub: 标题与副标题
+   audio: 原声朗读 mp3 路径，没有就留 ""（留空则用浏览器语音朗读兜底）
+   paras: 正文段落数组，每段一个字符串
+   ============================================================ */
+const ARTICLES = [
+  {
+    id:"ruyuan-01",
+    cat:"people",
+    title:"如愿 · 第01回 塘头算账廿五年 心里装了两年事",
+    sub:"江承宗副本",
+    audio:"",
+    paras:[
+      "我说话带奉化口音。有人头一回见我，说我不像跑饲料的，倒像个机关里出来的干部。我不生气。在塘头跑了二十五年，晒不黑，是天生的。",
+      "合并那年，族里人问我图什么，我不瞒：图的是族里的人脉。贷款是周总陪我跑的，码头那块地是继红叔找关系帮着批的，江氏的牌子往饲料袋上一印，塘头的人就认。厂子自己扛不动这些。",
+      "饲料厂现在一半是工厂，一半是钱庄。销售、采购，都是半拉金融人才。卖料的说到底是在放账：鱼价不涨，养殖户拿什么喂？只能赊。应收三成，坏账烂在塘头。这个账我看了很多年，看到后来不敢细看。",
+      "去年冬天我跟业务员下塘头收账。塘边的路烂，一脚泥。养鱼的老客户蹲在网箱边上，说鱼价三块五，一斤料三块二，他一年白干。我没逼他，签了个延期。回车上我算了一笔：这一笔延下去，明年就是坏账。可我不延，他明年连塘都租不起。这样的账，我签了太多回。",
+      "有件事在我肚子里装了两年——收缩普水料，转饲养结合。",
+      "普水料那两条线，价格战打不过就别打了。腾出来的钱和塘，往下游走，自己养。料喂自己的鱼，账不出门。",
+      "我在板块会上说过：我们要搞饲养结合，要往下游走。说了。两年，我没干。",
+      "为什么没干？缺钱，缺人。养是重资产，鱼价是天，瘟病是命。网箱养殖那批老客户，养了十几年鱼，经验有，资金不够，规模上不去。我要是把料赊给他们，再帮他们做养殖标准、做病害防控，鱼养出来了，我收一部分，走冷链、走深加工。饲料的利润薄了，养殖的利润厚；养殖稳了，饲料的量也稳。这叫以养带料，以料促养。"
+    ]
+  },
+  /* —— 以下篇目待录入正文，先挂目录 —— */
+  {id:"yiqi",     cat:"people", title:"义气 · 赵总副本",           sub:"人物副本", todo:true},
+  {id:"jieli",    cat:"people", title:"借力 · 江承业副本",         sub:"人物副本", todo:true},
+  {id:"yangjia",  cat:"people", title:"养家 · 祖铁栓副本",         sub:"人物副本", todo:true},
+  {id:"coushu",   cat:"people", title:"凑数 · 李安副本",           sub:"人物副本", todo:true},
+  {id:"yongqi",   cat:"people", title:"勇气 · 阿芳副本",           sub:"人物副本", todo:true},
+  {id:"xunji",    cat:"people", title:"寻机 · 张石副本",           sub:"人物副本", todo:true},
+  {id:"fupan",    cat:"people", title:"抚叛 · 方远副本",           sub:"人物副本", todo:true},
+  {id:"shouhuo",  cat:"people", title:"收获 · 周平副本",           sub:"人物副本", todo:true},
+  {id:"tongku",   cat:"people", title:"痛苦 · 林宏超副本",         sub:"人物副本", todo:true},
+  {id:"shufu",    cat:"people", title:"舒服 · 江东明副本",         sub:"人物副本", todo:true},
+  {id:"peiwei",   cat:"people", title:"配位 · 黄红艳副本",         sub:"人物副本", todo:true},
+  {id:"shunshi",  cat:"people", title:"顺势 · 张钧副本",           sub:"人物副本", todo:true},
+  {id:"jietuo",   cat:"people", title:"解脱",                     sub:"人物副本", todo:true},
+  {id:"pansuan",  cat:"people", title:"盘算",                     sub:"人物副本", todo:true},
+
+  {id:"paper-05", cat:"paper", title:"共生型企业特征",             sub:"派生论文", todo:true},
+  {id:"paper-06", cat:"paper", title:"2+1 治理结构与幕僚体系的制度缺位", sub:"派生论文", todo:true},
+  {id:"paper-07", cat:"paper", title:"两个“致”字辨：三致与致良知", sub:"派生论文", todo:true},
+
+  {id:"notes",    cat:"notes",  title:"宣南准则随笔与配套表单",     sub:"思想札记 · 工具", todo:true},
+  {id:"main",     cat:"main",   title:"主书《企幕》",              sub:"正在打磨", todo:true}
+];
+
+const CATS = [
+  {key:"main",   name:"主书"},
+  {key:"people", name:"人物副本"},
+  {key:"paper",  name:"派生论文"},
+  {key:"notes",  name:"准则随笔 · 工具"}
+];
+
+const PEOPLE = [
+  {name:"王纪", desc:"主肖像 · 定场人物", img:"./images/wangji.jpg"},
+  {name:"董文化", desc:"", img:""},
+  {name:"鲁玉衡", desc:"", img:""},
+  {name:"江承业", desc:"", img:""},
+  {name:"江东明", desc:"", img:""},
+  {name:"李安",   desc:"", img:""},
+  {name:"江承宗", desc:"", img:""},
+  {name:"张钧",   desc:"", img:""},
+  {name:"赵总",   desc:"", img:""},
+  {name:"周平",   desc:"", img:""},
+  {name:"张石",   desc:"", img:""},
+  {name:"江继红", desc:"", img:""},
+  {name:"黄红艳", desc:"", img:""}
+];
+
+/* ============================================================
+   朗读：浏览器语音合成兜底；章节有 audio 时优先放原声 mp3
+   ============================================================ */
+const TTS = {
+  running:false, paused:false, sentences:[], idx:0, rate:1,
+  split(text){
+    return (text.match(/[^。！？；!?;]+[。！？；!?;]?/g)||[]).map(s=>s.trim()).filter(Boolean);
+  },
+  speakChapter(article){
+    this.stop();
+    this.sentences = article.paras.flatMap(p=>this.split(p));
+    this.idx = 0;
+    this.running = true; this.paused = false;
+    this.next();
+  },
+  next(){
+    if(!this.running) return;
+    if(this.idx >= this.sentences.length){ this.stop(); return; }
+    const u = new SpeechSynthesisUtterance(this.sentences[this.idx]);
+    u.lang = "zh-CN"; u.rate = this.rate;
+    const voices = speechSynthesis.getVoices().filter(v=>/zh|中文|Chinese/i.test(v.lang+v.name));
+    if(voices.length) u.voice = voices[0];
+    u.onend = ()=>{ this.idx++; this.next(); };
+    speechSynthesis.speak(u);
+    this.highlight(this.idx);
+  },
+  highlight(i){
+    document.querySelectorAll("article.prose p").forEach(p=>p.classList.remove("sent-active"));
+    const paras = document.querySelectorAll("article.prose p");
+    if(paras.length){ let acc=0;
+      for(let k=0;k<paras.length;k++){
+        const n=this.split(paras[k].textContent).length;
+        if(i<acc+n){ paras[k].classList.add("sent-active"); paras[k].scrollIntoView({block:"center",behavior:"smooth"}); break; }
+        acc+=n;
+      }
+    }
+  },
+  pause(){ if(speechSynthesis.speaking){ speechSynthesis.pause(); this.paused=true; } },
+  resume(){ if(this.paused){ speechSynthesis.resume(); this.paused=false; } },
+  stop(){ speechSynthesis.cancel(); this.running=false; this.paused=false; this.idx=0;
+    document.querySelectorAll("article.prose p").forEach(p=>p.classList.remove("sent-active")); }
+};
+
+/* ============================================================
+   路由与渲染
+   ============================================================ */
+const app = document.getElementById("app");
+
+function route(){
+  TTS.stop();
+  const hash = location.hash || "#home";
+  const [page, query] = hash.slice(1).split("?");
+  const params = new URLSearchParams(query||"");
+  document.querySelectorAll("#menu a").forEach(a=>{
+    a.classList.toggle("active", a.getAttribute("href")==="#"+page);
+  });
+  if(page==="book") renderBook();
+  else if(page==="people") renderPeople();
+  else if(page==="about") renderAbout();
+  else if(page==="read") renderRead(params.get("id"));
+  else renderHome();
+}
+
+function renderHome(){
+  app.innerHTML = `
+  <div class="hero">
+    <img src="./images/wangji.jpg" alt="王纪肖像">
+    <h1>宣南老纪</h1>
+    <div class="sub">《企幕》矩阵书 · 正在打磨</div>
+    <div class="note">
+      <p>定稿一节，上传一节。本站为个人原创文字、思想随笔的自留地，先供自己研读打磨，日后再对外开放。</p>
+      <p>书中以一家企业的变革为载体，记下一辈子做企业、带队伍的心得：活下来，强起来，传下去。</p>
+    </div>
+    <div class="entry">
+      <a class="btn primary" href="#book">进入文集</a>
+      <a class="btn" href="#about">后记</a>
+    </div>
+  </div>`;
+}
+
+function renderBook(){
+  const groups = CATS.map(c=>({cat:c, items:ARTICLES.filter(a=>a.cat===c.key)}));
+  app.innerHTML = `
+  <section class="view">
+    <h2 class="section-title">文集</h2>
+    <p class="section-lead">主书、人物副本、派生论文、准则随笔，四类分列。</p>
+    ${groups.map(g=>`
+      <div class="cat">
+        <h3>${g.cat.name}</h3>
+        <ul class="list">
+          ${g.items.map(a=>`
+            <li class="${a.todo?"todo":""}">
+              <a href="${a.todo?"#book":"#read?id="+a.id}">${a.title}</a>
+              <span class="meta">${a.todo?"待录入":a.sub}</span>
+            </li>`).join("")}
+        </ul>
+      </div>`).join("")}
+  </section>`;
+}
+
+function renderRead(id){
+  const a = ARTICLES.find(x=>x.id===id);
+  if(!a){ app.innerHTML=`<div class="placeholder">篇目不存在。<br><a href="#book">返回文集</a></div>`; return; }
+  if(a.todo){ app.innerHTML=`<div class="placeholder">《${a.title}》待录入。<br><br><a class="btn" href="#book">返回文集</a></div>`; return; }
+
+  const hasAudio = !!a.audio;
+  app.innerHTML = `
+  <section class="view">
+    <div class="read-head">
+      <div class="crumb"><a href="#book">文集</a> / ${a.sub}</div>
+      <h1>${a.title}</h1>
+      <div class="sub">${a.sub}</div>
+    </div>
+
+    <div class="toolbar">
+      ${hasAudio
+        ? `<span class="tip">原声朗读</span>
+           <audio controls src="${a.audio}"></audio>`
+        : `
+        <button class="btn" id="btn-play">朗读本章</button>
+        <button class="btn" id="btn-pause">暂停</button>
+        <button class="btn" id="btn-resume">继续</button>
+        <button class="btn" id="btn-stop">停止</button>
+        <label class="tip">语速
+          <select id="rate">
+            <option value="0.8">慢</option>
+            <option value="1" selected>正常</option>
+            <option value="1.1">稍快</option>
+            <option value="1.25">快</option>
+          </select>
+        </label>`
+      }
+    </div>
+
+    <article class="prose">
+      ${a.paras.map(p=>`<p>${p}</p>`).join("")}
+    </article>
+
+    <div class="foot-nav">
+      <a class="btn" href="#book">← 返回文集</a>
+    </div>
+  </section>`;
+
+  if(!hasAudio){
+    document.getElementById("btn-play").onclick = ()=>TTS.speakChapter(a);
+    document.getElementById("btn-pause").onclick = ()=>TTS.pause();
+    document.getElementById("btn-resume").onclick = ()=>TTS.resume();
+    document.getElementById("btn-stop").onclick = ()=>TTS.stop();
+    document.getElementById("rate").onchange = e=>{ TTS.rate = parseFloat(e.target.value); };
+  }
+}
+
+function renderPeople(){
+  app.innerHTML = `
+  <section class="view">
+    <h2 class="section-title">人物画廊</h2>
+    <p class="section-lead">老版连环画白描风格，一人一像，神态、服饰随身份而定。</p>
+    <div class="people-grid">
+      ${PEOPLE.map(p=>`
+        <div class="person">
+          ${p.img
+            ? `<img src="${p.img}" alt="${p.name}">`
+            : `<div class="ph">画像待绘</div>`}
+          <div class="name">${p.name}</div>
+          ${p.desc?`<div class="desc">${p.desc}</div>`:""}
+        </div>`).join("")}
+    </div>
+  </section>`;
+}
+
+function renderAbout(){
+  app.innerHTML = `
+  <section class="view about">
+    <h2 class="section-title">后记</h2>
+    <p>这套文字，是一辈子做企业、带队伍攒下的心得。写下来，整理好，留一个安放的地方。</p>
+    <p>书中人物多为虚构，事理来自亲历。讲的是企业怎样活下来、强起来、传下去，也讲人和人之间的难处与分寸。</p>
+    <p>站点不求热闹，能长久留存、便于自己反复翻看校改，也就够了。日后若有人翻开，算是留下一份认真做事的记录。</p>
+    <div class="seal">宣南老纪 · 记于打磨之年</div>
+  </section>`;
+}
+
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
